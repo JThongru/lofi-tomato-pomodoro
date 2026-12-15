@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://lofi-tomato-pomodoro.netlify.app/sitemap.xml
