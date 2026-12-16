@@ -15,6 +15,11 @@
 <link rel="canonical" href="https://lofi-tomato-pomodoro.netlify.app/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#7a4a2c">
+<link rel="preload" as="image" href="assets/bg2.webp">
+<link rel="preload" as="image" href="assets/tomato.webp">
+<link rel="preload" as="image" href="assets/radio.webp">
+<link rel="preload" as="image" href="assets/cat2.webp">
+<link rel="preload" as="image" href="assets/mug.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
@@ -96,7 +101,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px dashe
 .rimg .knob svg{filter:none}
 .rimg.live .lcd{animation:glow 1.4s ease-in-out infinite alternate}
 @keyframes glow{to{text-shadow:0 0 12px rgba(255,190,110,.95)}}
-@media(max-width:760px){.stage{width:140vw;margin-left:-30vw}}
+@media(max-width:760px){.stage{width:140vw;margin-left:-20vw}}
 .flick{animation:flick 4s steps(8) infinite}
 @keyframes flick{0%,100%{opacity:1}30%{opacity:.94}55%{opacity:.98}80%{opacity:.95}}
 .tw{animation:tw 6s steps(3) infinite}@keyframes tw{50%{opacity:.25}}
@@ -114,13 +119,25 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px dashe
 .dial svg.drag{cursor:grabbing}
 .dial:focus-visible{outline:3px dashed var(--ac);outline-offset:4px;border-radius:24px}
 .hint{font-size:16px;opacity:.7;text-align:center;margin:0 0 4px}
+#loader{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#efe6d6;transition:opacity .5s ease,visibility .5s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .ld{display:flex;flex-direction:column;align-items:center;gap:14px;color:#2b1d16;font-size:20px}
+#loader svg{width:64px;height:64px;animation:bob 1.1s ease-in-out infinite}
+#loader .bar{width:160px;height:6px;border-radius:3px;background:rgba(43,29,22,.15);overflow:hidden}
+#loader .bar i{display:block;height:100%;width:0;background:#d9362b;border-radius:3px;transition:width .25s}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
+@media(prefers-reduced-motion:reduce){#loader svg{animation:none}}
 .time{text-align:center;font-size:clamp(48px,11vw,76px);line-height:1;font-variant-numeric:tabular-nums;margin-top:-6px;font-weight:400}
 .state{text-align:center;font-size:17px;opacity:.8}
 .stage .views{position:absolute;left:50%;bottom:2.2%;transform:translateX(-50%);z-index:3;display:flex;gap:8px;flex-wrap:nowrap;justify-content:center;margin:0;white-space:nowrap}
 .views button{min-height:34px;box-shadow:2px 2px 0 var(--line);padding:4px 14px;font-size:17px;border-width:2px;box-shadow:2px 2px 0 var(--line)}
+.views .more{position:relative}
+.views .morelist{position:absolute;bottom:calc(100% + 8px);right:0;display:flex;flex-direction:column;gap:6px;padding:8px;background:#fffaf1;border:2px solid var(--line);border-radius:12px;box-shadow:3px 3px 0 var(--line);z-index:5}
+.views .morelist[hidden]{display:none}
+.views .morelist button{white-space:nowrap;text-align:left}
 .views button[aria-pressed="true"]{background:var(--ac);color:#fff}
 .views .beta{font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-left:5px;padding:1px 5px;border-radius:6px;background:#2b1d16;color:#fffaf1;vertical-align:2px}
-@media(max-width:760px){.stage .views{left:57.14%;bottom:1.5%;gap:4px}.views button{min-height:26px;padding:2px 7px;font-size:12px;border-width:1.5px;box-shadow:1px 1px 0 var(--line)}.views .beta{font-size:8px;margin-left:3px;padding:0 3px}}
+@media(max-width:760px){.stage .views{left:50%;bottom:1.5%;gap:4px;flex-wrap:wrap;white-space:normal;width:68%}.views button{min-height:26px;padding:2px 7px;font-size:12px;border-width:1.5px;box-shadow:1px 1px 0 var(--line)}.views .beta{font-size:8px;margin-left:3px;padding:0 3px}}
 .ctl{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 #go{background:var(--ac);color:#fff;min-width:160px;font-size:20px}
 .pick{width:100%;text-align:center}
@@ -158,6 +175,9 @@ background:var(--ac);border:4px solid var(--line);border-radius:28px 34px 26px 3
 </style>
 </head>
 <body>
+<div id="loader" role="status" aria-live="polite"><div class="ld">
+  <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="38" rx="24" ry="20" fill="#e8352b" stroke="#7e1a12" stroke-width="3"/><path d="M32 18c-6-6-12-4-14-2 5 1 8 3 9 6-4 0-7 2-8 4 5-1 9 0 13 2 4-2 8-3 13-2-1-2-4-4-8-4 1-3 4-5 9-6-2-2-8-4-14 2z" fill="#3f8a2e" stroke="#1f4d17" stroke-width="2" stroke-linejoin="round"/></svg>
+  <span>Brewing your study room…</span><div class="bar"><i id="ldbar"></i></div></div></div>
 <main>
   <header><h1>Lofi Tomato Pomodoro</h1><div class="hd"><div class="set4" id="set4" aria-label="Rounds done"></div>
   <button id="mute" aria-pressed="false" aria-label="Play study music" title="Play study music">
@@ -186,6 +206,10 @@ background:var(--ac);border:4px solid var(--line);border-radius:28px 34px 26px 3
     <button data-v="italy" aria-pressed="false">Italy<span class="beta">Beta</span></button>
     <button data-v="japan" aria-pressed="false">Japan<span class="beta">Beta</span></button>
     <button data-v="switzerland" aria-pressed="false">Switzerland<span class="beta">Beta</span></button>
+    <div class="more"><button id="moreBtn" aria-expanded="false" aria-controls="moreList" aria-pressed="false">More ▴</button>
+      <div class="morelist" id="moreList" hidden>
+        <button data-v="newzealand" aria-pressed="false">New Zealand<span class="beta">Beta</span></button>
+      </div></div>
   </div>
   </div></div>
   <div class="time" id="time">25:00</div>
@@ -212,7 +236,6 @@ background:var(--ac);border:4px solid var(--line);border-radius:28px 34px 26px 3
       <label>Repeat (rounds)<input id="t-reps" type="number" min="1" max="12" value="4"></label>
     </div>
   </details>
-  <p class="note">Rough prototype: focus, take a break, and repeat for the number of rounds you set. A chime plays when time is up. Half of the radio stations play original music composed live in your browser, so it never loops the same track. The other half (Funky Desk, Happy Hour, Chill Beats, Jazz Corner, World Vibes, Soft Piano, Café Corner) play public-domain CC0 tracks: FreePD.com (Kevin MacLeod, Alexander Nakarada), and HoliznaCC0, John Bartmann, Komiku and Koi-Discovery via Free Music Archive. Café crowd sound: mueckenjulie on Freesound (CC0).</p>
 </main>
 
 <script>
@@ -343,25 +366,63 @@ function frame(bg){
   left=Math.max(0,(end-Date.now())/1000);render(left);
   if(left<=0){stop();beep();
     if(mode==='work'){done++;save();
-      if(done>=reps){setFruit(fruit);setMode('work');$('state').textContent=`All ${reps} rounds done! Great session`;done=0;save();setTimeout(()=>setFruit(fruit),4000)}
-      else{setMode('short');setFruit(fruit);$('state').textContent=`Round ${done} of ${reps} done. Take a break`}}
-    else{setMode('work');$('state').textContent='Back to focus'}
+      if(done>=reps){setFruit(fruit);setMode('work');idleMusic();$('state').textContent=`All ${reps} rounds done! Great session`;done=0;save();setTimeout(()=>setFruit(fruit),4000)}
+      // break starts counting by itself
+      else{setMode('short');setFruit(fruit);breakSoon()}}
+    // after a break the user presses Start for the next focus round
+    else{setMode('work');idleMusic();$('state').textContent='Break over. Press Start to focus'}
     return}
   if(!bg){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>frame())}
 }
+// phones: iPhone mutes Web Audio when the ring/silent switch is on. Asking for a "playback" audio session
+// (Safari 17+) and keeping a silent <audio> playing (older iOS) lets the music play like a music app.
+function unlockAudio(){
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  try{if(!unlockAudio.el){const n=4410,b=new Uint8Array(44+n*2),v=new DataView(b.buffer),w=(o,t)=>[...t].forEach((c,i)=>b[o+i]=c.charCodeAt(0));
+      w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+      v.setUint32(24,44100,true);v.setUint32(28,88200,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+      const el=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));el.loop=true;el.setAttribute('playsinline','');unlockAudio.el=el}
+    unlockAudio.el.play().catch(()=>{})}catch(e){}
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running')actx.resume()}catch(e){}
+}
 function start(){
-  if(timer)return;
-  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}
+  if(timer)return;clearInterval(gapT);gapT=0;
+  unlockAudio();
   end=Date.now()+left*1000;timer=1;if(typeof mu!=='undefined'&&mu.want&&!mu.on)setMusic(true);$('go').textContent='Pause';$('state').textContent=`In ${LBL[mode]}…`;
   cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>frame());
   clearInterval(start.bg);start.bg=setInterval(()=>{if(timer&&document.hidden)frame(true)},1000);
 }
-function stop(){cancelAnimationFrame(raf);clearInterval(start.bg);timer=null;$('go').textContent='Start'}
+// short gap after the chime, then the break starts counting by itself
+const BREAK_GAP=3;let gapT=0;
+function breakSoon(){let n=BREAK_GAP;const msg=()=>$('state').textContent=`Round ${done} of ${reps} done. Break starts in ${n}…`;msg();
+  clearInterval(gapT);gapT=setInterval(()=>{n--;if(n>0)msg();else{clearInterval(gapT);gapT=0;start();$('state').textContent=`Round ${done} of ${reps} done. Break time`}},1000)}
+function idleMusic(){if(typeof mu!=='undefined'&&mu.on)setMusic(false);if(unlockAudio.el)unlockAudio.el.pause()}
+function stop(){clearInterval(gapT);gapT=0;cancelAnimationFrame(raf);clearInterval(start.bg);timer=null;$('go').textContent='Start'}
 
 // drag the band left/right to wind the timer
 {const svg=$('dial'),box=$('dialBox'),stage=document.querySelector('.stage');let sx=0,sv=0,was=false,dragging=false,pending=false,lifted=false,hold=0,lx=0,lbase=0;
  const toUnits=dx=>dx*G.w/svg.getBoundingClientRect().width;
- function setTo(sec,live){left=Math.min(3600,Math.max(0,sec));if(timer)end=Date.now()+left*1000;render(left);box.setAttribute('aria-valuenow',Math.round(left/60))}
+ // ---- wind-up tick sound ----
+ // TICK_EVERY: seconds of timer per tick while winding (60 = one tick per minute mark).
+ // TICK_SOUND: which recipe in TICK_SOUNDS to use. Each recipe returns one sample for time t (seconds), with a small state object.
+ const TICK_EVERY=60,TICK_SOUND='mouse',TICK_GAIN=.45;
+ const TICK_SOUNDS={
+   // mouse-button micro-switch: bright ~4 ms snap (2.4/4.1/6.8 kHz) over a tiny 140 Hz plastic thump
+   mouse:{len:.018,fn(t,st,v){const w=Math.random()*2-1;st.hp=.6*((st.hp||0)+w-(st.prev||0));st.prev=w;const sh=1+(v-1.5)*.03;
+     const x=st.hp*Math.exp(-t*2600)*.55+Math.sin(6.283185*2400*sh*t)*Math.exp(-t*1100)*.32+Math.sin(6.283185*4100*sh*t)*Math.exp(-t*1500)*.22
+       +Math.sin(6.283185*6800*sh*t)*Math.exp(-t*2200)*.12+Math.sin(6.283185*140*t)*Math.exp(-t*420)*.3;return Math.tanh(x*1.1)}},
+   // Jirath's "luxury crown click" script: 190 Hz body with pitch drop, 1650 Hz click, low-passed micro-noise, tanh warmth
+   luxury:{len:.025,fn(t,st){const f=190+70*Math.exp(-t*450);st.lp=.7*(st.lp||0)+.3*(Math.random()*2-1);
+     return Math.tanh((Math.sin(6.283185*f*t)*Math.exp(-t*280)*.75+Math.sin(6.283185*1650*t)*Math.exp(-t*1400)*.35+st.lp*Math.exp(-t*1800)*.25)*1.2)}}};
+ let clickBuf=[],lastMin=-1,lastClick=0,tooth=0;
+ function buildTicks(a){const R=TICK_SOUNDS[TICK_SOUND],sr=a.sampleRate,n=Math.floor(sr*R.len);
+   for(let v=0;v<4;v++){const b=a.createBuffer(1,n,sr),d=b.getChannelData(0),st={};for(let k=0;k<n;k++)d[k]=R.fn(k/sr,st,v);clickBuf.push(b)}}
+ function tick(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running')actx.resume();
+   const a=actx;if(performance.now()-lastClick<14)return;lastClick=performance.now();if(!clickBuf.length)buildTicks(a);
+   tooth=(tooth+1)%clickBuf.length;const src=a.createBufferSource();src.buffer=clickBuf[tooth];
+   const g=a.createGain();g.gain.value=TICK_GAIN;src.connect(g);g.connect(a.destination);src.start(a.currentTime)}catch(e){}}
+ function setTo(sec,live){const m=Math.floor(Math.min(3600,Math.max(0,sec))/TICK_EVERY);if(lastMin>=0&&m!==lastMin)tick();lastMin=m;
+   left=Math.min(3600,Math.max(0,sec));if(timer)end=Date.now()+left*1000;render(left);box.setAttribute('aria-valuenow',Math.round(left/60))}
  // where the tomato stands on the desk (percent shift from its home spot), remembered between visits
  let tomX=0,tomY=0,ly=0,lbaseY=0,vx=0,vy=0,hist=[],phys=0;try{tomX=+(localStorage.getItem('pomo-tomx')||0)||0}catch(e){}
  const shd=document.querySelector('.tomshadow');
@@ -383,7 +444,7 @@ function stop(){cancelAnimationFrame(raf);clearInterval(start.bg);timer=null;$('
  svg.addEventListener('contextmenu',e=>e.preventDefault());
  svg.addEventListener('pointerdown',e=>{sx=e.clientX;lx=e.clientX;ly=e.clientY;pending=true;svg.setPointerCapture(e.pointerId);clearTimeout(hold);hold=setTimeout(lift,380)});
  svg.addEventListener('pointermove',e=>{
-   if(pending&&Math.abs(e.clientX-sx)>6){pending=false;clearTimeout(hold);dragging=true;sv=left;was=!!timer;if(timer)stop();svg.classList.add('drag')}
+   if(pending&&Math.abs(e.clientX-sx)>6){pending=false;clearTimeout(hold);dragging=true;sv=left;lastMin=Math.floor(left/TICK_EVERY);was=!!timer;if(timer)stop();svg.classList.add('drag')}
    if(lifted){const r=stage.getBoundingClientRect();tomX=lbase+(e.clientX-lx)/r.width*100;tomY=lbaseY+(ly-e.clientY)/r.height*100;place();
      hist.push([performance.now(),tomX,tomY]);if(hist.length>6)hist.shift();return}
    if(dragging)setTo(sv+toUnits(e.clientX-sx)/(G.R*STEP)*60)});
@@ -398,7 +459,7 @@ function stop(){cancelAnimationFrame(raf);clearInterval(start.bg);timer=null;$('
    $('state').textContent=snap?`${LBL[mode][0].toUpperCase()+LBL[mode].slice(1)} set to ${snap/60} min`:'Timer is at zero, wind it up a bit';
    if(was&&snap)start()};
  svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
- box.addEventListener('keydown',e=>{const d={ArrowRight:60,ArrowUp:60,ArrowLeft:-60,ArrowDown:-60}[e.key];if(!d)return;e.preventDefault();setTo(Math.round(left/60)*60+d)});
+ box.addEventListener('keydown',e=>{const d={ArrowRight:60,ArrowUp:60,ArrowLeft:-60,ArrowDown:-60}[e.key];if(!d)return;e.preventDefault();lastMin=Math.floor(left/TICK_EVERY);setTo(Math.round(left/60)*60+d)});
 }
 // ===== Fruit radio: endless generative stations (original music, no licence needed) =====
 const MAJ=[0,2,4,5,7,9,11],PENT=[0,2,4,7,9];
@@ -428,8 +489,8 @@ const PAT={lofi:{k:[0,10],s:[4,12],h:[2,6,10,14]},bossa:{k:[0,6,8,14],s:[3,6,10,
  hop:{k:[0,7,10],s:[4,12],h:[0,2,4,6,8,10,12,14]},soft:{k:[0],s:[],h:[8]},none:{k:[],s:[],h:[]}};
 const FMIN=87.5,FMAX=108;
 const mu={on:false,want:true,timer:0,step:0,next:0,freq:STN[0].f,vol:.7,cur:-1,prog:null,motif:[],key:0};
-try{const r=JSON.parse(localStorage.getItem('pomo-radio')||'{}');if(r.freq)mu.freq=r.freq;if(r.vol!=null)mu.vol=r.vol;if(r.want===false)mu.want=false}catch(e){}
-const saveR=()=>{try{localStorage.setItem('pomo-radio',JSON.stringify({freq:mu.freq,vol:mu.vol,want:mu.want}))}catch(e){}};
+try{const r=JSON.parse(localStorage.getItem('pomo-radio')||'{}');if(r.freq)mu.freq=r.freq;if(r.vol!=null)mu.vol=r.vol;}catch(e){}
+const saveR=()=>{try{localStorage.setItem('pomo-radio',JSON.stringify({freq:mu.freq,vol:mu.vol}))}catch(e){}};
 const hz=n=>440*2**((n-69)/12),pick=a=>a[Math.floor(Math.random()*a.length)];
 function nearest(f){let best=0,d=99;STN.forEach((s,i)=>{const x=Math.abs(s.f-f);if(x<d){d=x;best=i}});return{i:best,d}}
 function strength(){const n=nearest(mu.freq);return{i:n.i,s:Math.max(0,1-n.d/0.7)}}
@@ -504,10 +565,12 @@ function sched(){
 }
 function applySignal(fast){if(!mu.out)return;const {s}=strength(),t=actx.currentTime,k=fast?.05:.25;
   mu.sig.gain.setTargetAtTime(s*s,t,k);mu.stat.gain.setTargetAtTime(mu.tuning?.012+.035*(1-s):0,t,mu.tuning?.03:.15)}
+// speaker icon shows the user's choice (muted or not), not whether the timer is paused
+function muteIcon(){const w=mu.want,b=$('mute');b.setAttribute('aria-pressed',w);
+  const l=w?'Mute radio':'Play radio';b.setAttribute('aria-label',l);b.title=l;
+  $('ic-on').style.display=w?'':'none';$('ic-off').style.display=w?'none':'';}
 function setMusic(on){
-  mu.on=on;const b=$('mute');b.setAttribute('aria-pressed',on);
-  const l=on?'Mute radio':'Play radio';b.setAttribute('aria-label',l);b.title=l;
-  $('ic-on').style.display=on?'':'none';$('ic-off').style.display=on?'none':'';
+  mu.on=on;muteIcon();
   $('radio').classList.toggle('live',on);
   try{musicInit();actx.resume();const t=actx.currentTime;mu.out.gain.cancelScheduledValues(t);mu.out.gain.setValueAtTime(mu.out.gain.value,t);
     mu.out.gain.linearRampToValueAtTime(on?.6:0,t+(on?1.2:.4));
@@ -546,9 +609,10 @@ $('kTune').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowUp:1,ArrowL
 $('kVol').addEventListener('keydown',e=>{const d={ArrowRight:.05,ArrowUp:.05,ArrowLeft:-.05,ArrowDown:-.05}[e.key];if(!d)return;e.preventDefault();
   mu.vol=Math.min(1,Math.max(0,mu.vol+d));if(mu.volN)mu.volN.gain.setTargetAtTime(mu.vol,actx.currentTime,.03);drawRadio();saveR()});
 drawRadio();
-$('mute').onclick=()=>{mu.want=!mu.on;saveR();setMusic(!mu.on)};
+$('mute').onclick=()=>{unlockAudio();mu.want=!mu.want;muteIcon();if(timer||!mu.want)setMusic(mu.want&&!!timer)}; // mute resets every visit; unmute while paused waits for Start
+muteIcon();
 
-$('go').onclick=()=>{if(timer){stop();if(mu.on)setMusic(false);$('state').textContent='Paused';render(left)}else if(left>0)start()};
+$('go').onclick=()=>{if(timer){stop();if(mu.on)setMusic(false);if(unlockAudio.el)unlockAudio.el.pause();$('state').textContent='Paused';render(left)}else if(left>0)start()};
 $('reset').onclick=()=>setMode(mode);
 $('skip').onclick=()=>setMode(mode==='work'?'short':'work');
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
@@ -566,7 +630,8 @@ const VIEWS={
   paris:{times:['dawn','noon','sunset','night'],src:k=>'assets/view-paris-'+k+'.webp'},
   italy:{times:['day'],src:()=>'assets/view-italy.webp'},
   japan:{times:['day'],src:()=>'assets/view-japan.webp'},
-  switzerland:{times:['day'],src:()=>'assets/view-switzerland.webp'}};
+  switzerland:{times:['day'],src:()=>'assets/view-switzerland.webp'},
+  newzealand:{times:['day'],src:()=>'assets/view-newzealand.webp'}};
 let view='default';try{const v=localStorage.getItem('pomo-view');if(VIEWS[v])view=v}catch(e){}
 function slotNow(){const h=new Date().getHours()+new Date().getMinutes()/60;
   return h>=5&&h<7?'dawn':h>=7&&h<15?'noon':h>=15&&h<17?'beforesunset':h>=17&&h<19?'sunset':'night'}
@@ -579,11 +644,18 @@ function setSky(i){const V=VIEWS[view],k=V.times[i],url=V.src(k);if(url===skyKey
   requestAnimationFrame(()=>requestAnimationFrame(()=>{a.style.transition='';a.style.opacity=1}));
   document.getElementById('cloud').style.display=V.clouds&&k==='noon'?'':'none';}
 function setView(v){view=v;try{localStorage.setItem('pomo-view',v)}catch(e){}
-  document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  document.querySelectorAll('#views button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  document.getElementById('moreBtn').setAttribute('aria-pressed',!!document.getElementById('moreList').querySelector(`[data-v="${v}"]`));
   const T=VIEWS[v].times;document.getElementById('sky').title=T.length>1?'Click to change the time of day':'';document.getElementById('sky').style.cursor=T.length>1?'':'default';
   setSky(skyManual?Math.min(skyI<0?0:skyI,T.length-1):idxNow())}
-Object.values(VIEWS).forEach(V=>V.times.forEach(k=>{const i=new Image();i.src=V.src(k)}));
-document.getElementById('views').addEventListener('click',e=>{const b=e.target.closest('button');if(b){skyManual=false;setView(b.dataset.v)}});
+window.__afterLoad=()=>Object.values(VIEWS).forEach(V=>V.times.forEach(k=>{const i=new Image();i.src=V.src(k)}));
+// 5 places in the row; the rest sit in the More list (add new places there)
+const moreOpen=o=>{document.getElementById('moreList').hidden=!o;document.getElementById('moreBtn').setAttribute('aria-expanded',o)};
+document.getElementById('views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='moreBtn'){moreOpen(document.getElementById('moreList').hidden);return}
+  if(b.dataset.v){skyManual=false;setView(b.dataset.v);moreOpen(false)}});
+document.addEventListener('click',e=>{if(!e.target.closest('.more'))moreOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')moreOpen(false)});
 setView(view);
 document.getElementById('sky').addEventListener('click',()=>{const T=VIEWS[view].times;if(T.length<2)return;skyManual=true;setSky((skyI+1)%T.length)});
 setInterval(()=>{if(!skyManual)setSky(idxNow())},60000);
@@ -596,6 +668,16 @@ function meteor(){const sky=document.getElementById('sky'),m=document.createElem
   const r=' rotate('+(ang+180)+'deg)',dx=Math.cos(ang*Math.PI/180)*dist,dy=Math.sin(ang*Math.PI/180)*dist;
   m.animate([{opacity:0,transform:'translate(0,0)'+r+' scaleX(0)'},{opacity:.9,offset:.3,transform:'translate('+dx*.3+'px,'+dy*.3+'px)'+r+' scaleX(.8)'},{opacity:0,transform:'translate('+dx+'px,'+dy+'px)'+r+' scaleX(.4)'}],{duration:dur,easing:'linear'}).onfinish=()=>m.remove();}
 (function nextMeteor(){setTimeout(()=>{if(VIEWS[view].meteors&&curSky()==='night'&&!document.hidden)meteor();nextMeteor()},8000+Math.random()*292000)})();
+
+// ---- loading screen: wait for the room pictures and the font, then fade in all at once (max ~8 s) ----
+{const ld=document.getElementById('loader'),bar=document.getElementById('ldbar');
+ const imgs=[...document.querySelectorAll('.stage img')].filter(im=>getComputedStyle(im).display!=='none');
+ let n=0;const total=imgs.length+1,tick=()=>{n++;bar.style.width=Math.round(100*n/total)+'%'};
+ const one=im=>(im.complete&&im.naturalWidth?Promise.resolve():new Promise(r=>{im.addEventListener('load',r,{once:true});im.addEventListener('error',r,{once:true})})).then(()=>im.decode?im.decode().catch(()=>{}):0).then(tick);
+ const fonts=(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(tick);
+ let shown=false;const show=()=>{if(shown)return;shown=true;bar.style.width='100%';setTimeout(()=>{ld.classList.add('done');ld.setAttribute('aria-busy','false');
+   const later=()=>window.__afterLoad&&window.__afterLoad();window.requestIdleCallback?requestIdleCallback(later,{timeout:3000}):setTimeout(later,1500)},150)};
+ Promise.all([...imgs.map(one),fonts]).then(show);setTimeout(show,8000);}
 </script>
 </body>
 </html>
