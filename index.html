@@ -240,6 +240,14 @@ summary::-webkit-details-marker{display:none}
   .ctl{flex-wrap:nowrap}
   details{position:static}.cfg{right:auto;left:50%;transform:translateX(-50%);bottom:88px}}
 @media(max-width:400px){.ctl{gap:7px}.ctl button{padding:0 13px}#go{min-width:96px}}
+/* Netlify's free plan pins a 201 x 64 px "Powered by Netlify" badge to the bottom right corner: keep the buttons clear of it */
+.badge .panel{bottom:68px}
+@media(max-height:520px) and (min-aspect-ratio:1/1){.badge .panel{bottom:64px}}
+@media(max-aspect-ratio:1/1){.badge .panel{bottom:auto;padding-bottom:70px}}
+@media(max-aspect-ratio:1/1) and (max-width:760px) and (max-height:760px){
+  .badge{--W:max(140vw,80vh);--W:max(140vw,80dvh)}
+  .badge .panel{padding-top:2px}.badge .time{font-size:min(20vw,12.5vh);margin-bottom:6px}.badge .state{font-size:18px}.badge .views{padding-top:8px}}
+@media(max-aspect-ratio:1/1) and (max-width:760px) and (max-height:600px){.badge{--W:max(132vw,76vh);--W:max(132vw,76dvh)}.badge .views button{min-height:30px;font-size:14px}.badge .panel{padding-bottom:66px}}
 </style>
 </head>
 <body>
@@ -753,6 +761,7 @@ document.getElementById('views').addEventListener('click',e=>{const b=e.target.c
 document.addEventListener('click',e=>{if(!e.target.closest('.more'))moreOpen(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')moreOpen(false)});
 setView(view);
+document.addEventListener('DOMContentLoaded',()=>{if(document.querySelector('script[data-nf-variant]')){document.documentElement.classList.add('badge');dispatchEvent(new Event('resize'))}});
 document.getElementById('sky').addEventListener('click',()=>{const T=VIEWS[view].times;if(T.length<2)return;skyManual=true;setSky((skyI+1)%T.length)});
 setInterval(()=>{if(!skyManual)setSky(idxNow())},60000);
 
