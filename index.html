@@ -64,6 +64,18 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px dashe
 @keyframes driftL{from{transform:translateX(-100%)}to{transform:translateX(417%)}}
 .stage.bgonly .dial,.stage.bgonly .radio,.bgonly-hint{display:none!important}
 .stage .sky{cursor:pointer}
+/* Christmas edition */
+.stage .sky .santa{position:absolute;left:0;top:0;width:22%;opacity:0;pointer-events:none}
+@media(max-width:760px){.stage .sky .santa{width:26%}}
+/* moon: only its lower left part shows, in the corner of the window; --cut = how much of the picture's top the screen crops */
+.stage .sky .xmoon{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .6s;pointer-events:none}
+.xmas .xmoon i{position:absolute;width:23%;aspect-ratio:1;left:83%;top:calc(var(--cut,0px) - 7.9%);background:url(assets/moon-xmas.webp) center/100% 100% no-repeat}
+.santa svg{display:block;width:100%;overflow:visible}
+.stage .sky .snow,.stage .sky .xlights{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.xmas .stage .sky .snow,.xmas .stage .sky .xlights{display:block}
+.xlights .b{animation:xl 5s ease-in-out infinite}
+@keyframes xl{0%,100%{opacity:1}50%{opacity:.38}}
+@media(prefers-reduced-motion:reduce){.xlights .b{animation:none}}
 .stage .cat2{position:absolute;left:21.83%;top:42.66%;width:23.64%;z-index:2;pointer-events:none}
 .stage .mugsteam{position:absolute;left:80.7%;top:38.5%;width:6.4%;height:16.2%;z-index:2;pointer-events:none;overflow:visible}
 .mugsteam path{fill:none;stroke:rgba(255,255,255,.95);stroke-width:6;stroke-linecap:round;filter:url(#stblur);opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:mst 5.2s ease-in-out infinite}
@@ -172,6 +184,62 @@ background:var(--ac);border:4px solid var(--line);border-radius:28px 34px 26px 3
 @media(max-width:560px){.radio{grid-template-columns:minmax(0,1fr)}.grille{display:none}.knobs{justify-content:center;gap:36px}}
 @media(prefers-reduced-motion:reduce){.radio.live .grille{animation:none}}
 .note{font-size:16px;opacity:.7;text-align:center;margin:0}
+
+/* ===== full-screen layout: the room fills the window, everything else sits on top of it ===== */
+:root{--H:max(100vh,56.28vw);--H:max(100dvh,56.28vw);--W:calc(var(--H)*1.77683)}
+body{background:#7a3410}
+main{max-width:none;margin:0;padding:0;display:block}
+.scene{position:fixed;inset:0;width:auto;max-width:none;margin:0;background:#7a3410}
+.stage{position:absolute;width:var(--W);height:var(--H);aspect-ratio:auto;margin:0;
+  left:clamp(100vw - var(--W),50vw - var(--W)*.517,0px);top:calc((100vh - var(--H))*.55);top:calc((100dvh - var(--H))*.55)}
+.rimg .lcd{font-size:max(9px,calc(var(--W)*.0102))}
+/* the string of lights hangs from the top of the screen even when the top of the picture is cropped */
+.stage .sky .xlights{height:auto;aspect-ratio:846/593;inset:auto 0 auto 0;top:calc((var(--H) - 100vh)*.55);top:calc((var(--H) - 100dvh)*.55)}
+header{position:fixed;z-index:4;top:0;left:0;right:0;width:auto;padding:16px 22px;align-items:flex-start;flex-wrap:nowrap;pointer-events:none}
+header>*{pointer-events:auto}
+h1,.time,.state{color:#fff6e3;-webkit-text-stroke:.16em #2b1d16;paint-order:stroke fill;stroke-linejoin:round}
+h1{font-size:clamp(28px,3.1vw,44px);pointer-events:none;letter-spacing:.01em}
+.hd{gap:10px;flex-wrap:nowrap}
+.set4{background:#fffaf1;color:#2b1d16;border:3px solid var(--line);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;box-shadow:3px 3px 0 var(--line);min-height:46px;padding:2px 14px}
+.panel{position:fixed;z-index:4;right:22px;bottom:20px;display:grid;justify-items:end;gap:4px}
+.time{font-size:clamp(64px,8.2vw,118px);line-height:.95;margin:0 0 8px;-webkit-text-stroke-width:.11em;text-align:right}
+.state{font-size:21px;opacity:1;text-align:right;-webkit-text-stroke-width:.2em}
+.ctl{gap:10px;flex-wrap:nowrap}
+#go{min-width:120px}
+details{position:relative;width:auto;max-width:none;padding:0;border:0;background:none;border-radius:0}
+summary{list-style:none;display:grid;place-items:center;width:52px;height:46px;background:#fffaf1;color:#2b1d16;border:3px solid var(--line);border-radius:18px 225px 18px 255px/255px 18px 225px 18px;box-shadow:3px 3px 0 var(--line)}
+summary::-webkit-details-marker{display:none}
+.cfg{position:absolute;right:0;bottom:calc(100% + 12px);width:min(360px,calc(100vw - 32px));padding:14px 16px;background:#fffaf1;color:#2b1d16;border:3px solid var(--line);border-radius:16px;box-shadow:3px 3px 0 var(--line);z-index:6}
+.cfg input{color:#2b1d16;border-color:#2b1d16;color-scheme:light}
+.views{position:fixed;z-index:4;left:22px;bottom:20px;display:flex;gap:8px;flex-wrap:wrap;max-width:calc(100vw - 480px)}
+.hint{position:fixed;z-index:4;left:22px;bottom:80px;max-width:380px;margin:0;padding:7px 16px;text-align:left;line-height:1.3;background:rgba(43,29,22,.82);color:#fff6e3;border-radius:14px;opacity:1;font-size:16px;transition:opacity .6s,visibility .6s;pointer-events:none}
+.hint.gone{opacity:0;visibility:hidden}
+@media(max-width:1180px){.hint{display:none}}
+/* short windows (phone on its side) */
+@media(max-height:520px) and (min-aspect-ratio:1/1){
+  header{padding:8px 12px}h1{font-size:24px}.panel{right:12px;bottom:10px;gap:0}.time{font-size:52px;margin-bottom:4px}.state{font-size:15px}
+  .ctl{gap:6px}.ctl button,summary{min-height:40px;height:40px;padding:0 12px;font-size:16px;border-width:2px;box-shadow:2px 2px 0 var(--line)}summary{width:42px;padding:0}#go{min-width:78px}
+  .set4{min-height:38px;padding:0 10px;border-width:2px}.set4 svg{width:24px;height:22px}#mute{width:42px;min-height:38px;height:38px;border-width:2px}
+  .views{left:12px;bottom:10px;gap:4px;max-width:calc(43vw - 12px)}.views button{min-height:28px;padding:2px 8px;font-size:13px}.views .beta{font-size:8px;margin-left:3px;padding:0 3px}}
+/* upright phones and tablets: the picture fills the top edge to edge and the desk runs on down under the buttons */
+@media(max-aspect-ratio:1/1){
+  :root{--W:max(152vw,88vh);--W:max(152vw,88dvh);--H:calc(var(--W)*.5628)}
+  html,body{height:auto}html,body{background:#5c250b}
+  .stage .sky .xlights{top:0}
+  main{background:linear-gradient(#8d3b11,#5c250b) 0 var(--H)/100% calc(100% - var(--H)) no-repeat;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center}
+  .scene{position:relative;inset:auto;width:100vw;height:var(--H);flex:none;background:none}
+  .stage{top:0;left:calc(50vw - var(--W)*.505)}
+  .scene::after{content:"";position:absolute;inset:auto 0 0;height:5%;background:linear-gradient(transparent,#8d3b11);z-index:1;pointer-events:none}
+  header{position:absolute;padding:12px 14px;align-items:center}h1{font-size:clamp(23px,6.4vw,40px)}
+  .set4{position:absolute;right:14px;top:66px;min-height:34px;padding:0 9px;border-width:2px;font-size:0;gap:3px}.set4 svg{width:24px;height:22px}
+  .set4.many{max-width:50vw;flex-wrap:wrap}
+  .views{position:relative;left:auto;bottom:auto;justify-content:center;max-width:none;padding:12px 12px 0;gap:6px}
+  .views button{min-height:36px;padding:3px 10px;font-size:15px}.views .beta{font-size:9px;margin-left:4px;padding:0 4px}
+  .panel{position:relative;right:auto;bottom:auto;justify-items:center;margin:auto 0;padding:10px 12px 18px}
+  .time{font-size:clamp(76px,22vw,150px);text-align:center}.state{text-align:center}
+  .ctl{flex-wrap:nowrap}
+  details{position:static}.cfg{right:auto;left:50%;transform:translateX(-50%);bottom:88px}}
+@media(max-width:400px){.ctl{gap:7px}.ctl button{padding:0 13px}#go{min-width:96px}}
 </style>
 </head>
 <body>
@@ -185,7 +253,7 @@ background:var(--ac);border:4px solid var(--line);border-radius:28px 34px 26px 3
   </button></div></header>
 
 <div class="scene"><div class="stage">
-  <div class="sky" id="sky" title="Click to change the time of day"><img id="city2" src="assets/city-noon.webp" alt="" style="opacity:0"><img id="city" src="assets/city-noon.webp" alt=""><div class="clouds" id="cloud"><img class="cloud cE" src="assets/cloud.webp" alt=""><img class="cloud cL" src="assets/cloud.webp" alt=""><img class="cloud cR" src="assets/cloud.webp" alt=""></div></div>
+  <div class="sky" id="sky" title="Click to change the time of day"><img id="city2" src="assets/city-noon.webp" alt="" style="opacity:0"><img id="city" src="assets/city-noon.webp" alt=""><div class="clouds" id="cloud"><img class="cloud cE" src="assets/cloud.webp" alt=""><img class="cloud cL" src="assets/cloud.webp" alt=""><img class="cloud cR" src="assets/cloud.webp" alt=""></div><div class="xmoon" id="xmoon" aria-hidden="true"><i></i></div><div class="santa" id="santa" aria-hidden="true"></div><canvas class="snow" id="snow" aria-hidden="true"></canvas><svg class="xlights" id="xlights" viewBox="0 0 846 593" preserveAspectRatio="none" aria-hidden="true"></svg></div>
   <img class="bg" src="assets/bg2.webp" alt="">
   
   <img class="cat2" src="assets/cat2.webp" alt="">
@@ -200,6 +268,8 @@ background:var(--ac);border:4px solid var(--line);border-radius:28px 34px 26px 3
   <img class="mug" src="assets/mug.webp" alt="">
   <svg class="mugsteam" viewBox="0 0 60 150" aria-hidden="true"><defs><filter id="stblur" x="-50%" y="-20%" width="200%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter></defs><path d="M22 148c-8-18 10-30 2-48s-10-30 0-46"/><path d="M34 148c8-16-8-28 0-46s10-28 2-44"/><path d="M42 146c-6-14 8-24 2-40s-8-24 0-36"/></svg>
   <div class="dial" id="dialBox" tabindex="0" role="slider" aria-label="Wind the timer" aria-valuemin="0" aria-valuemax="60" aria-valuenow="25"><svg id="dial" viewBox="0 0 300 250" aria-hidden="true"></svg></div>
+  </div></div>
+  <p class="hint" id="hint">Drag the band on the tomato to wind the timer · turn the radio knobs to change station and volume</p>
   <div class="views" id="views" role="group" aria-label="Window view">
     <button data-v="default" aria-pressed="true">Default</button>
     <button data-v="paris" aria-pressed="false">Paris</button>
@@ -211,34 +281,31 @@ background:var(--ac);border:4px solid var(--line);border-radius:28px 34px 26px 3
         <button data-v="newzealand" aria-pressed="false">New Zealand<span class="beta">Beta</span></button>
       </div></div>
   </div>
-  </div></div>
-  <div class="time" id="time">25:00</div>
-  <p class="hint">Drag the band on the tomato to wind the timer · turn the radio knobs to change station and volume</p>
-  <div class="state" id="state">Ready to focus</div>
-
-  <div class="ctl">
-    <button id="go">Start</button>
-    <button id="reset">Reset</button>
-    <button id="skip">Skip</button>
-  </div>
-
-
-
-
-
-
-
-  <details>
-    <summary>Timer settings</summary>
+  <div class="panel">
+    <div class="state" id="state">Ready to focus</div>
+    <div class="time" id="time">25:00</div>
+    <div class="ctl">
+      <button id="go">Start</button>
+      <button id="reset">Reset</button>
+      <button id="skip">Skip</button>
+    <details>
+    <summary aria-label="Timer settings" title="Timer settings"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></summary>
     <div class="cfg">
       <label>Focus (min)<input id="t-work" type="number" min="1" max="60" value="25"></label>
       <label>Break (min)<input id="t-short" type="number" min="1" max="60" value="5"></label>
       <label>Repeat (rounds)<input id="t-reps" type="number" min="1" max="12" value="4"></label>
     </div>
   </details>
+    </div>
+  </div>
 </main>
 
 <script>
+// ===== Christmas edition =====
+// Turns itself on 25-31 December (visitor's clock) and off again after. Add ?xmas to the address to try it any day.
+const XMAS=(()=>{const d=new Date();return (d.getMonth()===11&&d.getDate()>=25)||/[?&]xmas\b/.test(location.search)||document.documentElement.dataset.xmas==='on'})();
+if(XMAS){document.documentElement.classList.add('xmas');document.querySelector('.cat2').src='assets/cat-xmas.webp'} // same size and place as cat2.webp
+
 {
 const INK='#2b1d16',CX=150,CY=140;
 const TAU=Math.PI*2;
@@ -358,7 +425,15 @@ function setMode(m){
   $('state').textContent=m==='work'?'Ready to focus':'Time for a break';
   render(left);
 }
-function beep(){if(!actx)return;
+// Christmas chime: a music box plays "Jingle bells, jingle bells, jingle all the way" over light sleigh bells; the radio dips meanwhile
+function jingleChime(){const a=actx,t0=a.currentTime+.05,B=.33,out=a.createGain();out.gain.value=.95;out.connect(a.destination);
+  const ping=(f,t,v,d)=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(out);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d+.02)};
+  const E=659.3,G=784,C=523.3,D=587.3;let b=0;
+  [[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,.5],[E,4]].forEach(([f,n])=>{const t=t0+b*B;ping(f,t,.17,1.5);ping(f*2,t,.10,1.1);ping(f*6,t,.018,.25);b+=n});
+  for(let i=0;i<=12;i++){const t=t0+i*B;for(let k=0;k<6;k++)ping(4200+Math.random()*4200,t+Math.random()*.03,i%2?.011:.02,.08+Math.random()*.1)}
+  if(typeof mu!=='undefined'&&mu.on&&mu.out){const g=mu.out.gain,t=a.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(.09,t+.25);g.setValueAtTime(.09,t+4.8);g.linearRampToValueAtTime(.6,t+6.6)}}
+function beep(){if(!actx)return;if(XMAS)return jingleChime();
   [0,.3,.6].forEach(t=>{const o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.value=988;o.connect(g);g.connect(actx.destination);
    g.gain.setValueAtTime(.3,actx.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+t+.25);o.start(actx.currentTime+t);o.stop(actx.currentTime+t+.27)})}
 function frame(bg){
@@ -485,12 +560,16 @@ const STN=[
  {f:106.8,name:'Soft Piano',bpm:80,bar:8,tracks:['lovely-piano-song','nostalgic-piano','relaxing-ballad']},
  {f:107.9,name:'Café Corner',bpm:80,bar:8,amb:'cafe-ambience',tracks:['holiznacc0-morning-coffee','john-bartmann-mellow-cafe-vibe','holiznacc0-1-jazz','holiznacc0-2-jazz','holiznacc0-3-jazz','holiznacc0-4-jazz','komiku-in-the-restaurant','koi-discovery-spleen-in-paris']},
 ];
+if(XMAS)STN.unshift({f:87.7,name:'Christmas FM',bpm:80,bar:8,
+  open:['xmas-jingle-bells','xmas-silent-night','xmas-we-wish-you'], // one of these plays first, from its start
+  tracks:['xmas-jingle-bells','xmas-silent-night','xmas-we-wish-you','xmas-first-noel','xmas-o-christmas-tree','xmas-deck-the-halls','xmas-greensleeves','xmas-o-come','xmas-auld-lang-syne']});
+const RADIO_KEY=XMAS?'pomo-radio-xmas':'pomo-radio'; // own memory, so the usual station comes back after Christmas
 const PAT={lofi:{k:[0,10],s:[4,12],h:[2,6,10,14]},bossa:{k:[0,6,8,14],s:[3,6,10,13],h:[0,2,4,6,8,10,12,14]},
  hop:{k:[0,7,10],s:[4,12],h:[0,2,4,6,8,10,12,14]},soft:{k:[0],s:[],h:[8]},none:{k:[],s:[],h:[]}};
 const FMIN=87.5,FMAX=108;
 const mu={on:false,want:true,timer:0,step:0,next:0,freq:STN[0].f,vol:.7,cur:-1,prog:null,motif:[],key:0};
-try{const r=JSON.parse(localStorage.getItem('pomo-radio')||'{}');if(r.freq)mu.freq=r.freq;if(r.vol!=null)mu.vol=r.vol;}catch(e){}
-const saveR=()=>{try{localStorage.setItem('pomo-radio',JSON.stringify({freq:mu.freq,vol:mu.vol}))}catch(e){}};
+try{const r=JSON.parse(localStorage.getItem(RADIO_KEY)||'{}');if(r.freq)mu.freq=r.freq;if(r.vol!=null)mu.vol=r.vol;}catch(e){}
+const saveR=()=>{try{localStorage.setItem(RADIO_KEY,JSON.stringify({freq:mu.freq,vol:mu.vol}))}catch(e){}};
 const hz=n=>440*2**((n-69)/12),pick=a=>a[Math.floor(Math.random()*a.length)];
 function nearest(f){let best=0,d=99;STN.forEach((s,i)=>{const x=Math.abs(s.f-f);if(x<d){d=x;best=i}});return{i:best,d}}
 function strength(){const n=nearest(mu.freq);return{i:n.i,s:Math.max(0,1-n.d/0.7)}}
@@ -515,7 +594,9 @@ function musicInit(){
 }
 function newMotif(S){const n=S.bar;mu.motif=Array.from({length:n},()=>Math.random()<S.dens*1.6?pick(PENT)+12*Math.floor(Math.random()*2):null)}
 function tuneTo(i){const S=STN[i];mu.cur=i;mu.step=0;mu.key=0;
-  if(S.tracks){trackInit();mu.order=[...S.tracks].sort(()=>Math.random()-.5);mu.ti=0;playTrack(true);ambience(S);return}
+  if(S.tracks){trackInit();mu.order=[...S.tracks].sort(()=>Math.random()-.5);mu.ti=0;
+    if(S.open){const o=pick(S.open);mu.order=[o,...mu.order.filter(x=>x!==o)]}
+    playTrack(!S.open);ambience(S);return}
   if(mu.aud)mu.aud.pause();ambience(S);
   mu.prog=pick(S.progs);newMotif(S);mu.dl.delayTime.value=60/S.bpm*.75;}
 // stations with real public-domain (CC0) tracks from FreePD.com
@@ -584,7 +665,7 @@ const fx=f=>(473+(f-88)*269/20)/966*100;
 function drawRadio(){
   const {i,s}=strength();
   $('needle').style.left=fx(mu.freq)+'%';
-  $('lcd').textContent=`FM ${mu.freq.toFixed(1)}  ·  `+(s>.35?STN[i].name:'searching…');
+  $('lcd').textContent=(XMAS&&innerWidth<=760&&s>.35?'':`FM ${mu.freq.toFixed(1)}  ·  `)+(s>.35?STN[i].name:'searching…');
   $('kTune').querySelector('g').style.transform=`rotate(${-60+(mu.freq-FMIN)*15}deg)`;
   $('kVol').querySelector('g').style.transform=`rotate(${-135+mu.vol*270}deg)`;
   $('kTune').setAttribute('aria-valuetext',`FM ${mu.freq.toFixed(1)} ${s>.35?STN[i].name:''}`);
@@ -626,13 +707,24 @@ setMode('work');setFruit(fruit);
 // window view: pick a place with the buttons under the picture. Default and Paris follow the local time of day
 // (click the window to step through the times); beta places have one picture.
 const VIEWS={
-  default:{times:['dawn','noon','beforesunset','sunset','night'],src:k=>'assets/city-'+k+'.webp',clouds:true,meteors:true},
-  paris:{times:['dawn','noon','sunset','night'],src:k=>'assets/view-paris-'+k+'.webp'},
+  default:{times:['dawn','noon','beforesunset','sunset','night'],src:k=>'assets/city-'+k+'.webp',clouds:true,meteors:true,snow:true},
+  paris:{times:['dawn','noon','sunset','night'],src:k=>'assets/view-paris-'+k+'.webp',snow:true},
   italy:{times:['day'],src:()=>'assets/view-italy.webp'},
   japan:{times:['day'],src:()=>'assets/view-japan.webp'},
   switzerland:{times:['day'],src:()=>'assets/view-switzerland.webp'},
   newzealand:{times:['day'],src:()=>'assets/view-newzealand.webp'}};
-let view='default';try{const v=localStorage.getItem('pomo-view');if(VIEWS[v])view=v}catch(e){}
+const VIEW_KEY=XMAS?'pomo-view-xmas':'pomo-view'; // own memory, so the usual view comes back after Christmas
+// Christmas: one button, several cities (click the window for the next one). To add a city: add its picture to tools/christmas-moon-views.py and a line here.
+// pos = which part of the picture shows. The moon peeks out of the window's top right corner; sky = the open sky there, when roofs stand in front of the moon (printed by the tool).
+// Hallstatt has its moon in the picture, behind the mountain: santa = where the sleigh crosses it, in % of the window; shift = how far the picture
+// moves down when the screen crops the top (part of the crop), so the moon stays below the lights.
+const XCITY={hallstatt:{name:'Hallstatt',pos:'0% 50%',santa:[82,21],shift:.6},
+  budapest:{name:'Budapest',pos:'22% 50%'},strasbourg:{name:'Strasbourg',pos:'15% 50%',sky:'0 0,100% 0,100% 30.55%,100% 31.81%,100% 32.98%,100% 34.14%,100% 33.95%,99.8% 34.14%,99.74% 33.17%,99.53% 33.07%,99.4% 34.14%,99.33% 32.69%,98.72% 32.78%,98.72% 34.24%,98.04% 34.72%,97.9% 35.11%,98.04% 35.4%,97.97% 38.7%,97.36% 39.38%,97.02% 40.16%,96.2% 40.06%,96.13% 38.99%,95.72% 38.99%,95.66% 39.96%,95.32% 40.06%,95.25% 39.38%,94.98% 39.28%,94.98% 39.96%,94.64% 40.06%,94.64% 38.8%,94.09% 38.8%,94.02% 40.06%,93.55% 40.25%,93.28% 40.64%,93.48% 41.13%,93.41% 42.68%,92.19% 43.55%,92.19% 42.97%,91.92% 42.97%,91.92% 43.84%,91.51% 43.94%,91.37% 43.45%,90.9% 43.36%,90.9% 43.84%,90.56% 44.03%,90.49% 43.36%,90.29% 43.36%,90.29% 43.74%,89.95% 43.94%,89.88% 45.39%,89.74% 45.2%,89.27% 45.2%,89.27% 46.07%,88.99% 46.17%,88.93% 45%,88.65% 45.1%,88.59% 46.07%,88.31% 46.17%,88.31% 45.59%,88.04% 45.49%,87.97% 46.17%,87.57% 46.17%,87.5% 45.39%,87.09% 45.3%,87.09% 46.36%,86.68% 46.56%,86.61% 48.4%,85.8% 48.88%,85.73% 48.3%,85.39% 48.21%,85.32% 49.08%,84.78% 49.08%,84.71% 48.11%,84.3% 48.11%,84.23% 49.18%,83.62% 49.56%,83.49% 51.5%,82.74% 51.5%,82.67% 52.28%,81.99% 52.38%,81.99% 51.12%,81.65% 51.12%,81.58% 51.41%,81.38% 51.41%,81.24% 50.82%,80.9% 51.02%,80.84% 52.57%,80.36% 52.86%,80.29% 52.18%,79.61% 52.09%,79.54% 51.7%,79.34% 51.79%,79.2% 53.06%,78.18% 53.15%,0 100%'},annecy:{name:'Annecy',pos:'0% 50%',sky:'0 0,100% 0,100% 31.35%,100% 31.88%,100% 31.99%,100% 32.84%,99.82% 33.16%,99.96% 33.37%,99.96% 34.64%,99.15% 34.75%,98.77% 34.96%,98.92% 35.39%,98.7% 36.03%,98.33% 37.51%,97.06% 37.73%,96.54% 38.79%,95.5% 40.06%,95.64% 40.38%,96.24% 40.7%,95.72% 41.45%,94.83% 41.23%,94.6% 41.66%,94.08% 41.23%,93.78% 41.66%,93.71% 39%,94.15% 38.68%,94.38% 38.15%,93.56% 37.62%,92.89% 36.13%,92.22% 32.31%,91.7% 29.54%,91.7% 28.69%,91.55% 27.84%,91.62% 27.31%,91.51% 26.57%,91.5% 24.44%,91.35% 24.44%,91.4% 26.57%,91.32% 27.1%,91.18% 27.42%,91.36% 27.84%,91.25% 28.48%,91.25% 29.44%,91.03% 30.82%,90.43% 34.43%,89.91% 37.19%,89.39% 38.26%,88.79% 39.21%,88.79% 39.53%,89.24% 39.74%,89.24% 44.85%,88.87% 44.21%,87.9% 44.31%,87.38% 44.1%,87.08% 43.57%,86.48% 44%,86.18% 44.42%,85.66% 45.06%,85.36% 46.12%,84.92% 46.12%,84.4% 46.76%,84.17% 48.78%,83.58% 48.99%,83.06% 50.48%,0 100%'},
+  prague:{name:'Prague',pos:'36% 50%'}};
+if(XMAS){VIEWS.christmas={times:Object.keys(XCITY),src:k=>'assets/view-'+k+'-xmas.webp',cities:XCITY,snow:true};
+  const row=document.getElementById('views'),b=document.createElement('button');b.dataset.v='christmas';b.textContent='Christmas';row.prepend(b);
+  document.getElementById('moreList').prepend(row.querySelector('[data-v="switzerland"]'))}
+let view=XMAS?'christmas':'default';try{const v=localStorage.getItem(VIEW_KEY);if(VIEWS[v])view=v}catch(e){}
 function slotNow(){const h=new Date().getHours()+new Date().getMinutes()/60;
   return h>=5&&h<7?'dawn':h>=7&&h<15?'noon':h>=15&&h<17?'beforesunset':h>=17&&h<19?'sunset':'night'}
 function idxNow(){const T=VIEWS[view].times;let k=slotNow();if(!T.includes(k))k=k==='beforesunset'?'noon':T[0];return Math.max(0,T.indexOf(k))}
@@ -640,13 +732,17 @@ let skyI=-1,skyKey='',skyManual=false;
 function curSky(){return VIEWS[view].times[skyI]}
 function setSky(i){const V=VIEWS[view],k=V.times[i],url=V.src(k);if(url===skyKey)return;skyI=i;skyKey=url;
   const a=document.getElementById('city'),b=document.getElementById('city2');
-  b.src=a.src;b.style.transition='none';b.style.opacity=1;a.style.transition='none';a.style.opacity=0;a.src=url;
+  b.src=a.src;b.style.objectPosition=a.style.objectPosition;b.style.transform=a.style.transform;const C=V.cities&&V.cities[k];a.style.objectPosition=C?C.pos:'';a.style.transform=C&&C.shift?`translateY(calc(var(--cut,0px)*${C.shift}))`:'';b.style.transition='none';b.style.opacity=1;a.style.transition='none';a.style.opacity=0;a.src=url;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{a.style.transition='';a.style.opacity=1}));
+  document.getElementById('sky').title=V.cities?V.cities[k].name+(V.times.length>1?' · Click for the next city':''):V.times.length>1?'Click to change the time of day':'';
+  const mo=document.getElementById('xmoon');mo.style.opacity=C&&!C.santa?1:0;
+  if(C&&!C.santa)mo.style.clipPath=C.sky?`polygon(${C.sky})`:'';
+  document.getElementById('snow').style.visibility=V.snow?'':'hidden';
   document.getElementById('cloud').style.display=V.clouds&&k==='noon'?'':'none';}
-function setView(v){view=v;try{localStorage.setItem('pomo-view',v)}catch(e){}
+function setView(v){view=v;try{localStorage.setItem(VIEW_KEY,v)}catch(e){}
   document.querySelectorAll('#views button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
   document.getElementById('moreBtn').setAttribute('aria-pressed',!!document.getElementById('moreList').querySelector(`[data-v="${v}"]`));
-  const T=VIEWS[v].times;document.getElementById('sky').title=T.length>1?'Click to change the time of day':'';document.getElementById('sky').style.cursor=T.length>1?'':'default';
+  const T=VIEWS[v].times;document.getElementById('sky').style.cursor=T.length>1?'':'default';
   setSky(skyManual?Math.min(skyI<0?0:skyI,T.length-1):idxNow())}
 window.__afterLoad=()=>Object.values(VIEWS).forEach(V=>V.times.forEach(k=>{const i=new Image();i.src=V.src(k)}));
 // 5 places in the row; the rest sit in the More list (add new places there)
@@ -668,6 +764,58 @@ function meteor(){const sky=document.getElementById('sky'),m=document.createElem
   const r=' rotate('+(ang+180)+'deg)',dx=Math.cos(ang*Math.PI/180)*dist,dy=Math.sin(ang*Math.PI/180)*dist;
   m.animate([{opacity:0,transform:'translate(0,0)'+r+' scaleX(0)'},{opacity:.9,offset:.3,transform:'translate('+dx*.3+'px,'+dy*.3+'px)'+r+' scaleX(.8)'},{opacity:0,transform:'translate('+dx+'px,'+dy+'px)'+r+' scaleX(.4)'}],{duration:dur,easing:'linear'}).onfinish=()=>m.remove();}
 (function nextMeteor(){setTimeout(()=>{if(VIEWS[view].meteors&&curSky()==='night'&&!document.hidden)meteor();nextMeteor()},8000+Math.random()*292000)})();
+
+// ---- Christmas edition: snow outside and a string of lights along the top of the window ----
+if(XMAS){
+  // string lights: two swags of warm painted bulbs
+  {const cols=[['#ffd27a','#ffb02e'],['#ff8d76','#e2402c'],['#a8dc92','#4d9d45'],['#ffe3a8','#ffc24a'],['#8fc4ea','#3f85bd']];
+   const swags=[[-20,6,215,74,450,8],[450,8,660,74,866,4]],q=(a,b,c,t)=>(1-t)*(1-t)*a+2*t*(1-t)*b+t*t*c;
+   let wire='',bulbs='',defs='',n=0;
+   cols.forEach((c,i)=>defs+=`<radialGradient id="xb${i}" cx=".42" cy=".4" r=".7"><stop offset="0" stop-color="#fffbe8"/><stop offset=".35" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></radialGradient><radialGradient id="xg${i}"><stop offset="0" stop-color="${c[0]}" stop-opacity=".6"/><stop offset=".45" stop-color="${c[0]}" stop-opacity=".18"/><stop offset="1" stop-color="${c[0]}" stop-opacity="0"/></radialGradient>`);
+   swags.forEach(([x0,y0,cx,cy,x1,y1])=>{wire+=`M${x0} ${y0}Q${cx} ${cy} ${x1} ${y1}`;
+     for(let k=0;k<8;k++){const t=(k+.5)/8,x=q(x0,cx,x1,t),y=q(y0,cy,y1,t),i=n%cols.length,r=((n*37)%17)-8;
+       bulbs+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r})"><rect x="-3.2" y="-1" width="6.4" height="7" rx="1.5" fill="#33422f"/><path d="M0 24C-6 20-7 13-3.4 6H3.4C7 13 6 20 0 24Z" fill="${cols[i][1]}" opacity=".75"/><g class="b" style="animation-delay:${-(n*1.7%5).toFixed(2)}s"><circle cy="14" r="30" fill="url(#xg${i})"/><path d="M0 24C-6 20-7 13-3.4 6H3.4C7 13 6 20 0 24Z" fill="url(#xb${i})"/></g></g>`;n++}});
+   document.getElementById('xlights').innerHTML=`<defs>${defs}</defs><path d="${wire}" fill="none" stroke="#2c3a2a" stroke-width="2.4"/>${bulbs}`;}
+  // Santa's black silhouette crosses the big moon of the Christmas cities; 3 seconds after a city shows, then every 1.5 to 4 minutes
+  {const box=document.getElementById('santa');
+   const deer=x=>`<g transform="translate(${x} ${(x%3)-1})"><path d="M12 24C15 18 30 18 38 19 43 20 43 25 40 27 34 30 19 31 14 29ZM35 21 43 9C45 7 49 7 52 9L57 12C58 14 57 15 55 15L49 15 42 27ZM13 25 8 19 15 22Z"/><path d="M47 8C45 4 46 0 43-4M46 2 50-2M45 0 40-2M49 8C50 4 53 2 53-3M51 3 56 1M38 26 47 30 54 27M36 27 43 34 50 34M15 27 8 33 1 31M18 28 12 36 5 38" fill="none" stroke-width="2.3"/></g>`;
+   box.innerHTML=`<svg viewBox="-60 -14 390 62">
+    <g fill="#05060d" stroke="#05060d" stroke-width=".6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 18C-1 8 7 6 9 13 11 20 20 23 32 22 40 22 43 17 45 11 50 11 50 25 42 33L12 33C4 31 3 25 2 18Z"/><path d="M-2 40 44 40C53 40 55 34 51 31M14 33 12 40M38 33 40 40" fill="none" stroke-width="2.2"/>
+    <path d="M6 14C2 4 10-3 17 1 23 5 23 14 21 21L10 20Z"/><path d="M22 23C20 11 26 6 32 8 39 10 40 18 38 23Z"/><circle cx="32" cy="3.5" r="5"/><path d="M27 2C27-6 34-8 37 0ZM29-3C25-7 21-6 19-2L22-1C24-3 26-2 28 1Z"/><circle cx="20" cy="-1" r="2"/><path d="M34 12 46 13" fill="none" stroke-width="3.4"/>
+    <path d="M46 13C80 22 100 14 124 20 170 26 200 16 250 20L300 18" fill="none" stroke-width=".9"/>${[62,128,194,260].map(deer).join('')}</g></svg>`;
+   let next=0,was='',run=null;
+   const moonNow=()=>{const V=VIEWS[view];if(!V.cities)return null;const C=V.cities[curSky()];return C.santa?[...C.santa,C.shift]:[92,17,1,true]},cutNow=()=>Math.max(0,-document.getElementById('sky').parentElement.offsetTop);
+   const setCut=()=>document.getElementById('sky').style.setProperty('--cut',cutNow()+'px');setCut();addEventListener('resize',setCut);
+   const fly=([mx,my,down,lamp])=>{const S=document.getElementById('sky'),w=S.clientWidth,h=S.clientHeight,b=box.clientWidth,from=-b*1.1,way=w+b*1.4,
+     at=(w*mx/100-b/2-from)/way,arc=k=>h*.05*Math.sin(k*Math.PI),
+     // a shallow arc whose path meets the part of the moon that shows; lower when the screen crops the top of the picture
+     y=h*my/100+cutNow()*down-box.clientHeight/2+arc(at);
+     if(lamp){ // starts hidden behind the lamp shade, climbs out to the right and levels off in front of the moon
+       const x0=25,y0=37,x1=102+b/w*50,ym=my+cutNow()*down/h*100,Y=x=>ym+(y0-ym)*Math.pow(Math.max(0,(mx-x)/(mx-x0)),1.6),K=[];
+       for(let i=0;i<=24;i++){const x=x0+(x1-x0)*i/24,a=Math.atan2((Y(x+1)-Y(x-1))*h,2*w)*180/Math.PI;
+         K.push({transform:`translate(${w*x/100-b/2}px,${h*Y(x)/100-box.clientHeight/2+h*.004*Math.sin(i)}px) rotate(${a}deg)`,opacity:1})}
+       run=box.animate(K,{duration:20000});
+     }else run=box.animate([0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1].map(k=>({transform:`translate(${from+way*k}px,${y-arc(k)+h*.004*Math.sin(k*25)}px) rotate(${-3+6*k}deg)`,opacity:1})),{duration:30000});
+     run.onfinish=()=>{run=null}};
+   setInterval(()=>{const moon=moonNow(),night=!!moon,now=Date.now();if(skyKey!==was){was=skyKey;next=now+3000;if(run){run.cancel();run=null}}box.style.visibility=night?'':'hidden';
+     if(night&&!run&&!document.hidden&&now>=next){fly(moon);next=now+30000+90000+Math.random()*150000}},1000);}
+  // snow: slow, three depths; stops while the tab is hidden
+  {const cv=document.getElementById('snow'),c=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+   const N=230,fl=Array.from({length:N},(_,i)=>{const z=i<120?0:i<195?1:2;return{z,x:Math.random(),y:Math.random(),p:Math.random()*6.28,s:.7+Math.random()*.6}});
+   const R=[.0013,.0023,.0036],V=[.028,.042,.06],A=[.55,.75,.9];let W=0,H=0,last=0;
+   const size=()=>{const d=Math.min(2,devicePixelRatio||1);W=cv.width=Math.max(1,Math.round(cv.clientWidth*d));H=cv.height=Math.max(1,Math.round(cv.clientHeight*d))};
+   const draw=t=>{c.clearRect(0,0,W,H);for(const f of fl){const r=Math.max(.6,R[f.z]*W*f.s),x=(f.x+Math.sin(t*.35+f.p)*.012)*W;
+     c.globalAlpha=A[f.z];c.fillStyle='#fff';c.beginPath();c.arc(x,f.y*H,r,0,6.283);c.fill()}};
+   const go=ms=>{requestAnimationFrame(go);const t=ms/1000;if(t-last<.03)return;const dt=Math.min(.1,t-last);last=t; // about 30 fps is plenty for snow
+     for(const f of fl){f.y+=V[f.z]*f.s*dt;f.x+=.004*dt;if(f.y>1.02){f.y=-.02;f.x=Math.random()}}draw(t)};
+   size();new ResizeObserver(()=>{size();draw(last)}).observe(cv);draw(0);if(!still)requestAnimationFrame(go);}
+}
+
+// the tip goes away once the visitor has touched the timer or the radio
+['dialBox','kVol','kTune','go'].forEach(id=>document.getElementById(id).addEventListener('pointerdown',()=>document.getElementById('hint').classList.add('gone')));
+// settings close when clicking elsewhere
+document.addEventListener('click',e=>{const d=document.querySelector('.panel details');if(d.open&&!d.contains(e.target))d.open=false});
 
 // ---- loading screen: wait for the room pictures and the font, then fade in all at once (max ~8 s) ----
 {const ld=document.getElementById('loader'),bar=document.getElementById('ldbar');
